@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ImageBreak } from "../ui/ImageBreak";
-import { SectionHeader, Stat } from "../ui/components";
+import { SectionHeader } from "../ui/components";
+import { AnimatedStat } from "../ui/AnimatedStat";
 import { IconBadge, IconBolt, IconShield, IconUsers } from "../ui/icons";
 import { benefits, stats } from "../ui/siteData";
 import { getCopy, normalizeLocale } from "../ui/i18n";
@@ -59,7 +60,7 @@ export default async function Home({
                   <div className="eyebrow">{c.home.heroPanel.kicker}</div>
                   <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2">
                     {stats.map((s) => (
-                      <Stat key={s.label} label={s.label} value={s.value} />
+                      <AnimatedStat key={s.label} label={s.label} value={s.value} />
                     ))}
                   </div>
                   <div className="mt-8 rule" />
