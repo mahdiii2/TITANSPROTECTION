@@ -33,15 +33,28 @@ export function getCopy(locale: Locale) {
       linksTitle: isFR ? "Liens" : "Links",
       servicesTitle: isFR ? "Nos services" : "Services",
       contactTitle: isFR ? "Contact" : "Contact",
-      contactCardTitle: "Contactez-nous",
+      aboutText: isFR
+        ? "Entreprise congolaise spécialisée dans la sécurité privée et le gardiennage. Une approche professionnelle, disciplinée et structurée pour des clients institutionnels, entreprises et particuliers."
+        : "A Congolese company specialised in private security and guarding. A professional, disciplined, and structured approach for institutions, companies, and private clients.",
+      customerServiceLabel: isFR ? "service client" : "customer service",
+      commercialServiceLabel: isFR ? "service commercial" : "commercial service",
+      contactCardTitle: isFR ? "Contactez-nous" : "Contact us",
       contactCardText: isFR
         ? "Décrivez votre site, votre localisation et vos besoins.\nNous vous répondons rapidement avec une approche structurée."
         : "Describe your site, location, and needs. We respond quickly with a structured approach.",
-      contactButton: isFR ? "Contact" : "Contact",
-      emailButton: isFR ? "Email" : "Email",
+      contactButton: isFR ? "Demander un devis" : "Request a quote",
+      emailButton: isFR ? "Envoyer un email" : "Send email",
+      emailSubject: isFR ? "Demande — TITANS PROTECTION" : "Enquiry — TITANS PROTECTION",
       rights: isFR ? "Tous droits réservés." : "All rights reserved.",
       motto: isFR ? "Discipline • Intégrité • Réactivité" : "Discipline • Integrity • Responsiveness",
       serviceCategories: ["Protection", "Gardiennage", "Télésurveillance", "Autres services"],
+      quickLinks: [
+        { href: "#who", label: isFR ? "À propos" : "About" },
+        { href: "#why", label: isFR ? "Pourquoi Titans" : "Why Titans" },
+        { href: "#industries", label: isFR ? "Secteurs" : "Industries" },
+        { href: "#testimonials", label: isFR ? "Clients" : "Clients" },
+        { href: "#contact", label: isFR ? "Contact" : "Contact" },
+      ],
     },
     home: {
       hero: {

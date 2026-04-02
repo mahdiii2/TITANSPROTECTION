@@ -26,9 +26,7 @@ export function Footer({ locale }: { locale: Locale }) {
               </div>
             </div>
             <p className="mt-3 max-w-sm text-sm leading-7 text-white/65">
-              Entreprise congolaise spécialisée dans la sécurité privée et le gardiennage.
-              Une approche professionnelle, disciplinée et structurée pour des clients
-              institutionnels, entreprises et particuliers.
+              {copy.footer.aboutText}
             </p>
             <div className="mt-5 flex flex-col gap-2 text-sm text-white/70">
               <a
@@ -36,14 +34,14 @@ export function Footer({ locale }: { locale: Locale }) {
                 className="inline-flex items-center gap-2 hover:text-white transition-colors"
               >
                 <IconPhone className="h-4 w-4 text-white/65" />
-                {site.phone} : customer service
+                {site.phone} : {copy.footer.customerServiceLabel}
               </a>
               <a
                 href={`tel:${site.phoneAlt.replace(/\s/g, "")}`}
                 className="inline-flex items-center gap-2 hover:text-white transition-colors"
               >
                 <IconPhone className="h-4 w-4 text-white/65" />
-                {site.phoneAlt} : commercial service
+                {site.phoneAlt} : {copy.footer.commercialServiceLabel}
               </a>
               <a
                 href={`mailto:${site.email}`}
@@ -78,7 +76,7 @@ export function Footer({ locale }: { locale: Locale }) {
               {copy.footer.linksTitle}
             </div>
             <ul className="mt-4 space-y-2 text-sm">
-              {copy.nav.map((l) => (
+              {copy.footer.quickLinks.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={hrefWithLocale(locale, l.href)}
@@ -127,7 +125,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   </a>
                   <a
                     href={`mailto:${site.email}?subject=${encodeURIComponent(
-                      "Demande — TITANS PROTECTION",
+                      copy.footer.emailSubject,
                     )}`}
                     className="btn btn-secondary w-full"
                   >
