@@ -36,8 +36,10 @@ export function Navbar({ locale }: { locale: Locale }) {
   const topLinks = useMemo(() => copy.nav, [copy.nav]);
 
   function switchLocale(next: Locale) {
-    const hash = typeof window !== "undefined" ? window.location.hash : "";
-    router.push(`/${next}${hash || ""}`);
+    const rawHash = typeof window !== "undefined" ? window.location.hash : "";
+    // Ensure we only ever keep a single hash segment (e.g. "#who"), not "#who#why".
+    const cleanHash = rawHash ? `#${rawHash.slice(1).split("#")[0]}` : "";
+    router.push(`/${next}${cleanHash}`);
   }
 
   return (

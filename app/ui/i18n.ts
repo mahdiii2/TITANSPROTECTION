@@ -47,7 +47,9 @@ export function getCopy(locale: Locale) {
       emailSubject: isFR ? "Demande — TITANS PROTECTION" : "Enquiry — TITANS PROTECTION",
       rights: isFR ? "Tous droits réservés." : "All rights reserved.",
       motto: isFR ? "Discipline • Intégrité • Réactivité" : "Discipline • Integrity • Responsiveness",
-      serviceCategories: ["Protection", "Gardiennage", "Télésurveillance", "Autres services"],
+      serviceCategories: isFR
+        ? ["Protection", "Gardiennage", "Télésurveillance", "Autres services"]
+        : ["Protection", "Guarding", "Remote monitoring", "Other services"],
       quickLinks: [
         { href: "#who", label: isFR ? "À propos" : "About" },
         { href: "#why", label: isFR ? "Pourquoi Titans" : "Why Titans" },
@@ -94,8 +96,6 @@ export function getCopy(locale: Locale) {
           : "Because security needs vary significantly, our mission is to deliver integrated solutions adapted to your geographical, economic, and social context.",
         values: isFR
           ? [
-              "Culture d’organisation",
-              "Responsabilité",
               "Discipline",
               "Intégrité",
               "Sécurité",
@@ -103,8 +103,6 @@ export function getCopy(locale: Locale) {
               "Confidentialité",
             ]
           : [
-              "Culture of organization",
-              "Responsibility",
               "Discipline",
               "Integrity",
               "Security",
@@ -113,7 +111,6 @@ export function getCopy(locale: Locale) {
             ],
       },
       services: {
-        primary: isFR ? "Secteurs desservis" : "Industries served",
         kicker: isFR ? "Nos services" : "Our services",
         title: isFR
           ? "Des services de sécurité conçus pour des environnements sensibles."
@@ -197,9 +194,8 @@ export function getCopy(locale: Locale) {
           ? "L’autorité vient des procédures, de la supervision et de la responsabilité."
           : "Authority comes from procedure, supervision, and accountability.",
         desc: isFR
-          ? "Personnel discipliné, post orders, reporting fiable, et escalade claire pour opérer avec confiance."
-          : "Disciplined personnel, post orders, reliable reporting, and clear escalation to operate with confidence.",
-        benefitsK: isFR ? "Avantages" : "Benefits",
+          ? "Avec un personnel bien formé, nous offrons un service de qualité conforme aux standards internationaux et entièrement adapté à vos besoins. En cas de dommage, nous avons souscrit une police d’assurance responsabilité civile professionnelle."
+          : "With our well-trained staff, we offer quality service that meets international security standards and is fully tailored to your needs. In case of damage, we have taken out a professional liability insurance policy.",
       },
       industries: {
         kicker: isFR ? "Secteurs" : "Industries",
@@ -227,44 +223,31 @@ export function getCopy(locale: Locale) {
             ],
       },
       projects: {
-        title: isFR ? "Des missions présentées avec clarté." : "Security assignments presented with clarity.",
+        title: isFR ? "Références opérationnelles" : "Operational References",
         desc: isFR
-          ? "Format premium : défi, approche, résultat."
-          : "A premium case-study format: challenge, approach, result.",
-        challenge: isFR ? "Défi" : "Challenge",
-        approach: isFR ? "Approche" : "Approach",
-        result: isFR ? "Résultat" : "Result",
+          ? "Exemples de déploiements structurés selon les exigences du site, les attentes du client et le niveau de risque."
+          : "Examples of security deployments structured around site requirements, client expectations, and operational risk.",
+        sectorLabel: isFR ? "Secteur" : "Sector",
+        objective: isFR ? "Objectif" : "Objective",
+        deployment: isFR ? "Déploiement" : "Deployment",
+        outcome: isFR ? "Résultat" : "Outcome",
         items: isFR
           ? [
               {
-                title: "Programme de protection de compound",
-                sector: "Compound résidentiel",
-                c: "Renforcer la discipline périmétrique et la couverture de nuit.",
-                s: "Optimisation des postes, procédures d’accès et cadence de reporting.",
-                r: "Responsabilité claire et posture de protection visible sur le site.",
-              },
-              {
-                title: "Standardisation du contrôle d’accès",
+                title: "Organisation du contrôle d’accès",
                 sector: "Bureaux",
-                c: "Améliorer le flux visiteurs et le filtrage sans perturber l’activité.",
-                s: "Protocoles d’enregistrement, matrice d’escalade et supervision terrain.",
-                r: "Contrôles cohérents, professionnalisme renforcé, incidents mieux tracés.",
+                c: "Améliorer le flux visiteurs tout en maintenant un contrôle d’accès strict.",
+                s: "Mise en place de procédures d’enregistrement structurées, renforcement des protocoles de filtrage et supervision terrain plus rigoureuse.",
+                r: "Accès mieux maîtrisé, professionnalisme renforcé et reporting d’incident plus clair.",
               },
             ]
           : [
               {
-                title: "Compound protection program",
-                sector: "Residential compound",
-                c: "Increase perimeter discipline and strengthen night coverage.",
-                s: "Post optimization, access control procedures, and reporting cadence.",
-                r: "Clear accountability and visible protective posture across the site.",
-              },
-              {
-                title: "Corporate access control standardization",
+                title: "Corporate Access Control Organization",
                 sector: "Offices",
-                c: "Improve visitor flow and gate screening without disrupting operations.",
-                s: "Defined check-in protocols, escalation matrix, and supervisor oversight.",
-                r: "Consistent checks, stronger professionalism, clearer incident reporting.",
+                c: "Improve visitor flow while maintaining strict access control.",
+                s: "Implemented structured check-in procedures, reinforced screening protocols, and strengthened on-site supervision.",
+                r: "More controlled access, improved professionalism, and clearer incident reporting.",
               },
             ],
       },

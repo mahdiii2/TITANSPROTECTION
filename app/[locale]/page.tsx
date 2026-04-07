@@ -1,10 +1,10 @@
-import Link from "next/link";
 import Image from "next/image";
 import { ImageBreak } from "../ui/ImageBreak";
+import { ClientLogos } from "../ui/ClientLogos";
 import { SectionHeader } from "../ui/components";
 import { AnimatedStat } from "../ui/AnimatedStat";
 import { IconBadge, IconBolt, IconShield, IconUsers } from "../ui/icons";
-import { benefits, stats } from "../ui/siteData";
+import { stats } from "../ui/siteData";
 import { getCopy, normalizeLocale } from "../ui/i18n";
 
 export default async function Home({
@@ -216,12 +216,6 @@ export default async function Home({
                   </div>
                 </div>
               </div>
-
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                <Link href="#industries" className="btn btn-primary">
-                  {c.home.services.primary}
-                </Link>
-              </div>
             </div>
           </div>
         </div>
@@ -241,21 +235,16 @@ export default async function Home({
                 {c.home.whyPoints.map((x) => (
                   <div key={x.k} className="panel rounded-2xl">
                     <div className="p-7 sm:p-8">
-                      <div className="eyebrow">{x.k}</div>
-                      <div className="mt-5 text-sm leading-7 text-white/70">{x.v}</div>
+                      <div className="flex items-start gap-3">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-sm bg-[var(--accent)]" />
+                        <div>
+                          <div className="text-base font-semibold text-white/92">{x.k}</div>
+                          <div className="mt-3 text-sm leading-7 text-white/70">{x.v}</div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 ))}
-              </div>
-              <div className="panel-strong rounded-2xl">
-                <div className="p-8 sm:p-10">
-                  <div className="eyebrow">{c.home.why.benefitsK}</div>
-                  <p className="mt-5 max-w-4xl text-sm leading-7 text-white/70">
-                    {locale === "fr"
-                      ? benefits.description
-                      : "With our well-trained staff, we offer quality service that meets international security standards and is fully tailored to your needs. In case of damage, we have taken out a professional liability insurance policy."}
-                  </p>
-                </div>
               </div>
             </div>
           </div>
@@ -287,7 +276,7 @@ export default async function Home({
       <ImageBreak src="/brand/break-industries-projects.png" alt={c.home.imageBreaks.a3} />
 
       {/* Featured projects */}
-      <section id="projects" className="py-20 sm:py-24 scroll-mt-24">
+      <section id="projects" className="pt-20 pb-12 sm:pt-24 sm:pb-14 scroll-mt-24">
         <div className="container">
           <div className="grid items-start gap-12 lg:grid-cols-[minmax(340px,440px)_minmax(0,1fr)] lg:gap-20">
             <div className="max-w-[32rem]">
@@ -299,19 +288,21 @@ export default async function Home({
                   <div className="p-8 sm:p-10">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                       <div className="text-2xl font-semibold text-white/94">{p.title}</div>
-                      <div className="text-sm text-white/55">{p.sector}</div>
+                      <div className="text-sm text-white/55">
+                        <span className="text-white/45">{c.home.projects.sectorLabel}:</span> {p.sector}
+                      </div>
                     </div>
                     <div className="mt-8 grid gap-8 xl:grid-cols-3">
                       <div>
-                        <div className="eyebrow">{c.home.projects.challenge}</div>
+                        <div className="eyebrow">{c.home.projects.objective}</div>
                         <div className="mt-4 text-sm leading-7 text-white/70">{p.c}</div>
                       </div>
                       <div>
-                        <div className="eyebrow">{c.home.projects.approach}</div>
+                        <div className="eyebrow">{c.home.projects.deployment}</div>
                         <div className="mt-4 text-sm leading-7 text-white/70">{p.s}</div>
                       </div>
                       <div>
-                        <div className="eyebrow">{c.home.projects.result}</div>
+                        <div className="eyebrow">{c.home.projects.outcome}</div>
                         <div className="mt-4 text-sm leading-7 text-white/70">{p.r}</div>
                       </div>
                     </div>
@@ -324,37 +315,31 @@ export default async function Home({
       </section>
 
       {/* Testimonials */}
-      <section id="testimonials" className="py-20 sm:py-24 scroll-mt-24">
+      <section id="testimonials" className="pt-12 pb-20 sm:pt-14 sm:pb-24 scroll-mt-24">
         <div className="container">
           <div className="max-w-3xl">
             <SectionHeader kicker={c.home.testimonials.kicker} title={c.home.testimonials.title} />
           </div>
 
-          <div className="mt-10 hero-frame">
-            <div className="p-7 sm:p-10">
-              <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-8">
-                {[
-                  { src: "/brand/clients/soficom-transfert.png", alt: "SOFICOM TRANSFERT" },
-                  { src: "/brand/clients/bleu-sat.png", alt: "BLEU SAT" },
-                  { src: "/brand/clients/congo-plus.png", alt: "CONGO Plus" },
-                  { src: "/brand/clients/pepsi.png", alt: "PEPSI" },
-                  { src: "/brand/clients/ok-plast.png", alt: "OK plast" },
-                ].map((logo) => (
-                  <div
-                    key={logo.src}
-                    className="grid h-28 place-items-center rounded-2xl border border-white/10 bg-white/[0.02] px-8"
-                  >
-                    <Image
-                      src={logo.src}
-                      alt={logo.alt}
-                      width={420}
-                      height={220}
-                      className="h-20 w-auto max-w-[15rem] object-contain opacity-95 transition hover:opacity-100"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="mt-10">
+            <ClientLogos
+              logos={[
+                { src: "/brand/clients/soficom-transfert.png", alt: "SOFICOM TRANSFERT" },
+                { src: "/brand/clients/bleu-sat.png", alt: "BLEU SAT" },
+                { src: "/brand/clients/congo-plus.png", alt: "CONGO Plus" },
+                { src: "/brand/clients/pepsi.png", alt: "PEPSI" },
+                { src: "/brand/clients/ok-plast.png", alt: "OK plast" },
+                { src: "/brand/clients/client-mota-engil.png", alt: "Mota-Engil" },
+                { src: "/brand/clients/client-adra.png", alt: "ADRA" },
+                { src: "/brand/clients/client-dev-solaire.png", alt: "DEV SOLAIRE" },
+                { src: "/brand/clients/client-uac.png", alt: "UAC" },
+                {
+                  src: "/brand/clients/client-msf.png",
+                  alt: "Medecins Sans Frontieres",
+                  fit: "wide",
+                },
+              ]}
+            />
           </div>
         </div>
       </section>
