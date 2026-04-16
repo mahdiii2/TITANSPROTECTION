@@ -19,21 +19,21 @@ export default async function Home({
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0">
-          <div
-            className="absolute inset-0 opacity-60"
-            style={{
-              backgroundImage: "url(/brand/photo-convoy.png)",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
+      <section className="overflow-hidden border-b border-white/10">
+        <div className="w-full bg-black">
+          <Image
+            src="/brand/photo-convoy-hero-v3.png"
+            alt={locale === "fr" ? "Convoi securise TITANS PROTECTION" : "TITANS PROTECTION secure convoy"}
+            width={1600}
+            height={900}
+            priority
+            quality={100}
+            unoptimized
+            className="mx-auto h-auto w-[96%] object-contain sm:w-[94%] lg:w-[82%] xl:w-[76%] 2xl:w-[72%]"
           />
-          <div className="absolute inset-0 bg-black/55" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[var(--bg2)]" />
         </div>
 
-        <div className="container relative py-20 sm:py-24 lg:py-28">
+        <div className="container py-14 sm:py-16 lg:py-20">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <div className="eyebrow">{c.home.hero.eyebrow}</div>
